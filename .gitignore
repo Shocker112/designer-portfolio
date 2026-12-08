@@ -1,0 +1,9 @@
+# Системні файли Windows та macOS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Налаштування редакторів коду
+.vscode/
+.idea/
+*.swp

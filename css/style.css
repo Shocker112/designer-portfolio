@@ -1,0 +1,743 @@
+/* ==========================================================================
+   1. ГЛОБАЛЬНЕ СКИДАННЯ СТИЛІВ ТА БАЗОВІ НАЛАШТУВАННЯ (CSS RESET)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box; /* Фіксує розрахунок габаритів із урахуванням padding і border */
+  margin: 0;              /* Видаляє стандартні зовнішні відступи браузера */
+  padding: 0;             /* Видаляє стандартні внутрішні відступи браузера */
+}
+
+html {
+  scroll-behavior: smooth; /* Забезпечує плавне прокручування до якірних секцій */
+}
+
+img {
+  max-width: 100%; /* Запобігає виходу зображень за межі батьківських контейнерів */
+  height: auto;    /* Зберігає коректні пропорції зображень */
+  display: block;  /* Прибирає нижній міжрядковий зазор inline-елементів */
+}
+
+/* ==========================================================================
+   2. ДИЗАЙН-ТОКЕНИ ТА ГЛОБАЛЬНІ ЗМІННІ (DESIGN TOKENS)
+   ========================================================================== */
+:root {
+  /* Колірна палітра інтерфейсу (Темна тема) */
+  --color-bg-main: #0F1115;       /* Глибокий графітовий фоновий колір сторінки */
+  --color-bg-card: #181B22;       /* Фоновий колір для карток робіт та форми */
+  --color-bg-card-hover: #222630; /* Фон картки при взаємодії */
+  --color-primary: #3B82F6;       /* Основний акцентний колір (електрик синій) */
+  --color-primary-hover: #2563EB; /* Колір акценту при наведенні курсора */
+  --color-accent: #10B981;        /* Додатковий смарагдовий акцент для статусів */
+  --color-text-main: #F3F4F6;     /* Головний колір тексту (високий контраст) */
+  --color-text-muted: #9CA3AF;    /* Приглушений колір для описів, підписів і дат */
+  --color-border: #2D3342;        /* Тонкі роздільні лінії та контури полів */
+  --color-border-focus: #3B82F6;  /* Колір контуру при активному фокусі */
+
+  /* Типографічні змінні */
+  --font-heading: 'Unbounded', sans-serif; /* Акцентний шрифт заголовків */
+  --font-body: 'Montserrat', sans-serif;   /* Основний читабельний шрифт тексту */
+  --line-height-base: 1.6;                 /* Базовий інтерліньяж основного тексту */
+  --line-height-heading: 1.2;              /* Щільний інтерліньяж для заголовків */
+
+  /* Параметри заокруглення кутів */
+  --radius-sm: 6px;  /* Малий радіус для полів вводу та тегів */
+  --radius-md: 12px; /* Середній радіус для кнопок та фотографій */
+  --radius-lg: 20px; /* Великий радіус для карток проєктів */
+
+  /* Тіні та просторові ефекти */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 16px rgba(59, 130, 246, 0.4);
+
+  /* Динаміка анімації переходів */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* ==========================================================================
+   3. ГЛОБАЛЬНІ СТИЛІ ДОКУМЕНТА ТА ТИПОГРАФІКА
+   ========================================================================== */
+body {
+  font-family: var(--font-body);
+  font-size: 1rem; /* 16px за замовчуванням */
+  line-height: var(--line-height-base);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: var(--line-height-heading);
+  color: var(--color-text-main);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--color-text-muted);
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+}
+
+/* ==========================================================================
+   4. ШАПКА САЙТУ ТА НАВІГАЦІЯ (HEADER & NAV)
+   ========================================================================== */
+header {
+  background-color: rgba(15, 17, 21, 0.85);
+  backdrop-filter: blur(12px); /* Ефект матового скла (Glassmorphism) */
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.25rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header a.logo {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  letter-spacing: -0.02em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+nav a {
+  position: relative;
+  display: inline-block;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  padding: 0.5rem 0;
+  transition: color 0.25s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+nav a:hover {
+  color: var(--color-text-main);
+}
+
+nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   5. СЕКЦІЯ ПРЕЗЕНТАЦІЇ (HERO SECTION)
+   ========================================================================== */
+#hero {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#hero h1 {
+  font-size: 3rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+}
+
+#hero h1 span.accent {
+  color: var(--color-primary);
+}
+
+#hero p {
+  font-size: 1.2rem;
+  max-width: 650px;
+  margin-bottom: 2rem;
+}
+
+#hero figure {
+  margin-top: 2.5rem;
+}
+
+#hero figure img {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  max-width: 350px;
+}
+
+#hero figcaption {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  margin-top: 0.75rem;
+}
+
+/* ==========================================================================
+   6. КОМПОНЕНТИ ІНТЕРФЕЙСУ: КНОПКИ (BUTTONS)
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: var(--radius-md);
+  text-align: center;
+  cursor: pointer;
+  border: none;
+  transition: background-color var(--transition-normal),
+              transform var(--transition-fast),
+              box-shadow var(--transition-normal);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  color: #FFFFFF;
+  transform: translateY(-2px); /* Ефект легкого фізичного підйому кнопки */
+  box-shadow: var(--shadow-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   7. АДАПТИВНА FLEXBOX ГАЛЕРЕЯ РОБІТ (#WORKS)
+   ========================================================================== */
+#works {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Батьківський Flex-контейнер галереї */
+.portfolio-grid {
+  display: flex;                /* Активація гнучкого контексту Flexbox */
+  flex-direction: row;          /* Головна вісь спрямована горизонтально (зліва направо) */
+  flex-wrap: wrap;              /* Дозвіл переносу карток на нові рядки */
+  gap: var(--spacing-lg, 24px); /* Просторові зазори між картками без використання margin */
+  justify-content: flex-start;  /* Вирівнювання карток від лівого краю сітки */
+  align-items: stretch;         /* Рівна висота всіх карток у межах одного ряду */
+  margin-top: 32px;             /* Відступ сітки від заголовка секції H2 */
+}
+
+/* Гнучкий Flex-елемент та внутрішній вертикальний Flex-контейнер картки */
+.project-card {
+  flex: 1 1 320px;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  will-change: transform;
+  transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1),
+              border-color 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(59, 130, 246, 0.5);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(59, 130, 246, 0.15);
+}
+
+.card-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+              filter 0.4s ease;
+}
+
+.project-card:hover .card-image img {
+  transform: scale(1.08);
+  filter: brightness(1.06);
+}
+
+
+.project-card:hover .category-badge {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.category-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(15, 17, 21, 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--color-primary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Текстовий блок та вирівнювання кнопки */
+.card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;                 /* Розтягує текстову зону на всю вільну висоту картки */
+}
+
+.card-content h3 {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: var(--color-text-main);
+}
+
+.card-content p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin-bottom: 16px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.tech-tags span {
+  background-color: var(--color-bg-main);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+
+/* Фіксована кнопка дії (Sticky Button) */
+.btn-card {
+  margin-top: auto;             /* Виштовхує кнопку в самий низ картки на одну лінію */
+  align-self: flex-start;       /* Кнопка займає природну ширину за вмістом */
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition-normal),
+              color var(--transition-normal),
+              transform var(--transition-fast);
+}
+
+.btn-card:hover {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.btn-card span.arrow {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.btn-card:hover span.arrow {
+  transform: translateX(6px);
+}
+
+/* ==========================================================================
+   8. СЕКЦІЯ «ПРО МЕНЕ» ТА НАВИЧКИ (ABOUT & SKILLS)
+   ========================================================================== */
+#about {
+  padding: 5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#about h3 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+#about ul {
+  list-style: none;
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+}
+
+#about li {
+  color: var(--color-text-muted);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+#about li:last-child {
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   9. ФОРМА ЗВОРОТНОГО ЗВ'ЯЗКУ ТА ПІДВАЛ (CONTACT FORM & FOOTER)
+   ========================================================================== */
+#contact {
+  padding: 5rem 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+#contact address {
+  font-style: normal;
+  margin-bottom: 2rem;
+}
+
+#contact address ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+#contact form {
+  background-color: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem;
+}
+
+#contact label {
+  display: block;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-main);
+}
+
+#contact input[type="text"],
+#contact input[type="email"],
+#contact textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-main);
+  background-color: var(--color-bg-main);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Стилізація стану фокусу згідно з вимогами доступності (a11y) */
+#contact input:focus,
+#contact textarea:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+}
+
+footer {
+  padding: 3rem 2rem;
+  text-align: center;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   10. АДАПТИВНІ МЕДІА-ЗАПИТИ (RESPONSIVE MEDIA QUERIES)
+   ========================================================================== */
+
+/* --- Точка зламу: Малі десктопи та горизонтальні планшети (<= 1024px) --- */
+@media (max-width: 1024px) {
+  #hero, #works, #about, #contact {
+    padding: 4rem 1.5rem; /* Компактніші бічні відступи секцій */
+  }
+
+  #hero h1 {
+    font-size: 2.4rem; /* Зменшення головного титульного шрифту */
+  }
+
+  .portfolio-grid {
+    gap: 20px; /* Зменшення проміжків між картками */
+  }
+
+  .project-card {
+    min-width: 0; /* Скидання десктопного обмеження ширини для коректного розрахунку calc() */
+    flex: 1 1 calc((100% - 20px) / 2);
+    max-width: calc((100% - 20px) / 2); /* Перехід сітки на 2 колонки */
+  }
+}
+
+/* --- Точка зламу: Планшети у вертикальній орієнтації (<= 768px) --- */
+@media (max-width: 768px) {
+  /* Шапка: компактне двоповерхове розміщення */
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+  }
+
+  nav ul {
+    margin-top: 0;
+    gap: 1rem; /* Зменшення відступів між посиланнями */
+    flex-wrap: wrap; /* Дозвіл переносу пунктів меню */
+    justify-content: center;
+  }
+
+  /* Hero-секція: трансформація у вертикальний стек із центруванням */
+  #hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 1.25rem;
+  }
+
+  #hero h1 {
+    font-size: 2.1rem;
+  }
+
+  #hero p {
+    margin-left: auto;
+    margin-right: auto; /* Центрування опису */
+  }
+
+  #hero figure {
+    margin-top: 2rem;
+  }
+
+  #hero figure img {
+    max-width: 260px; /* Оптимальний розмір портрета на планшеті */
+    margin: 0 auto;
+  }
+
+  /* Галерея проєктів: рівно 2 колонки */
+  .portfolio-grid {
+    gap: 16px;
+  }
+
+  .project-card {
+    min-width: 0;
+    flex: 1 1 calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+  }
+}
+
+/* --- Точка зламу: Смартфони та компактні екрани (<= 480px) --- */
+@media (max-width: 480px) {
+  /* Захист від горизонтального переповнення на вузьких екранах 320–375px */
+  html, body {
+    overflow-x: hidden;
+  }
+
+  /* Глобальні мобільні відступи сторінки */
+  #hero, #works, #about, #contact {
+    padding: 2.5rem 1rem; /* Мінімізація бічних полів для збереження площі */
+  }
+
+  /* Мобільна навігація з великими зонами дотику (Touch Targets >= 44px) */
+  header {
+    padding: 0.75rem 1rem;
+  }
+
+  header a.logo {
+    font-size: 1.05rem;
+    text-align: center;
+  }
+
+  nav ul {
+    gap: 0.5rem;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px; /* Гарантована висота сенсорної зони за стандартом WCAG 2.1 AA */
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Адаптація заголовків без розриву сторінки */
+  #hero h1 {
+    font-size: 1.75rem; /* Зменшений кегль запобігає переповненню */
+    line-height: 1.25;
+    overflow-wrap: break-word;
+  }
+
+  #hero p {
+    font-size: 1rem;
+  }
+
+  #hero .btn {
+    width: 100%; /* Повноширинна кнопка для зручного натискання великим пальцем */
+    min-height: 44px;
+    text-align: center;
+  }
+
+  #hero figure img {
+    max-width: 200px; /* Компактний мобільний аватар */
+  }
+
+  /* Галерея: сувора 1 колонка на всю ширину */
+  .portfolio-grid {
+    gap: 16px;
+  }
+
+  .project-card {
+    min-width: 100%;
+    flex: 1 1 100%;
+    max-width: 100%; /* Картка займає повну ширину екрана смартфона */
+  }
+
+  .card-image {
+    height: 190px; /* Збалансована висота мобільного прев'ю */
+  }
+
+  .btn-card {
+    width: 100%; /* Повноширинна кнопка перегляду кейсу */
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* Секція «Про мене»: оптимізація внутрішніх відступів картки навичок */
+  #about ul {
+    padding: 1.25rem;
+  }
+
+  /* Контакти та форма зворотного зв'язку */
+  #contact address ul {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  #contact address a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  #contact form {
+    padding: 1.25rem;
+  }
+
+  #contact input[type="text"],
+  #contact input[type="email"],
+  #contact textarea {
+    font-size: 16px; /* Критично: запобігає примусовому автозуму в iOS Safari */
+    padding: 12px;
+    margin-bottom: 1rem;
+  }
+
+  #contact button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px;
+  }
+}
+/* ==========================================================================
+   11. АВТОНОМНІ АНІМАЦІЇ КЛЮЧОВИХ КАДРІВ (@KEYFRAMES)
+   ========================================================================== */
+@keyframes pulse-glow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
+  }
+  50% {
+    transform: scale(1.025);
+    box-shadow: 0 8px 26px rgba(59, 130, 246, 0.65), 0 0 12px rgba(59, 130, 246, 0.4);
+  }
+}
+
+#hero .btn-primary {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+#hero .btn-primary:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+#hero figure img {
+  animation: float 4.5s infinite ease-in-out;
+  will-change: transform;
+}
+
+/* ==========================================================================
+   12. ЦИФРОВА ДОСТУПНІСТЬ (ACCESSIBILITY: PREFERS-REDUCED-MOTION)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

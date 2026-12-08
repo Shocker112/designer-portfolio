@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <!-- Налаштування кодування символів та адаптивності в'юпорту -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO-опис сторінки та заголовок вкладки браузера -->
+    <meta name="description" content="Персональне портфоліо графічного та 3D-дизайнера Владислава Крупи: айдентика, поліграфія, 3D-графіка та вебпроєкти.">
+    <title>Портфоліо дизайнера | Владислав Крупа</title>
+
+    <!-- Підключення кириличних шрифтів Google Fonts (Unbounded + Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Підключення зовнішньої таблиці стилів -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Вступна шапка сайту з логотипом та головною навігацією -->
+    <header>
+        <a href="#hero" class="logo">Владислав Крупа / Design</a>
+        <nav aria-label="Головна навігація">
+            <ul>
+                <li><a href="#hero">Головна</a></li>
+                <li><a href="#works">Роботи</a></li>
+                <li><a href="#about">Про мене</a></li>
+                <li><a href="#contact">Контакти</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Основний унікальний контент сторінки -->
+    <main>
+        <!-- Перший екран (Hero Section) з головним заголовком H1 та аватаром -->
+        <section id="hero">
+            <h1>Владислав Крупа — <span class="accent">Графічний &amp; 3D-дизайнер</span></h1>
+            <p>Спеціалізуюся на розробці візуальної айдентики, багатосторінковій поліграфічній верстці та створенні 3D-графіки. Поєдную типографічну точність із сучасними цифровими інструментами.</p>
+            <a href="#works" class="btn btn-primary">Переглянути роботи</a>
+            <figure>
+                <img src="images/avatar.jpg" alt="Портрет графічного та 3D-дизайнера Владислава Крупи" width="460" height="460">
+                <figcaption>Владислав Крупа, студент спеціальності «Видавництво та поліграфія»</figcaption>
+            </figure>
+        </section>
+
+        <!-- Секція портфоліо з адаптивною Flexbox-сіткою проєктів -->
+        <section id="works">
+            <h2>Вибрані проєкти</h2>
+
+            <div class="portfolio-grid">
+                <!-- Картка 1 -->
+                <article class="project-card">
+                    <figure class="card-image">
+                        <img src="images/project1.jpg" alt="Фірмовий стиль, логотип та стаканчики для кав'ярні Брум">
+                        <span class="category-badge">Брендинг</span>
+                    </figure>
+                    <div class="card-content">
+                        <h3>Айдентика кав'ярні «Брум»</h3>
+                        <p>Комплексний брендинг для локальної кав'ярні: логотип, фірмові носії та пакування з урахуванням CMYK-профілю.</p>
+                        <div class="tech-tags">
+                            <span>Illustrator</span>
+                            <span>Photoshop</span>
+                            <span>Prepress</span>
+                        </div>
+                        <a href="#contact" class="btn btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <!-- Картка 2 (довший опис для перевірки вирівнювання кнопок через margin-top: auto) -->
+                <article class="project-card">
+                    <figure class="card-image">
+                        <img src="images/project2.jpg" alt="Тривимірний футуристичний постер із неоновою геометрією та об'ємним світлом">
+                        <span class="category-badge">3D-графіка</span>
+                    </figure>
+                    <div class="card-content">
+                        <h3>3D-арт плакат «Кіберпростір»</h3>
+                        <p>Експериментальний виставковий постер у форматі A2 із процедурною геометрією, налаштуванням об'ємного освітлення, рендерингом у Cycles та фінальною кольорокорекцією під широкоформатний друк.</p>
+                        <div class="tech-tags">
+                            <span>Blender</span>
+                            <span>Photoshop</span>
+                            <span>Poster Art</span>
+                        </div>
+                        <a href="#contact" class="btn btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <!-- Картка 3 -->
+                <article class="project-card">
+                    <figure class="card-image">
+                        <img src="images/project3.jpg" alt="Розворот арт-журналу Контур із модульною швейцарською сіткою та акцидентними заголовками">
+                        <span class="category-badge">Поліграфія</span>
+                    </figure>
+                    <div class="card-content">
+                        <h3>Макет арт-журналу «Контур»</h3>
+                        <p>Багатосторінкове друковане видання про сучасний дизайн із модульною швейцарською сіткою та акцидентною типографікою.</p>
+                        <div class="tech-tags">
+                            <span>InDesign</span>
+                            <span>Illustrator</span>
+                            <span>Typography</span>
+                        </div>
+                        <a href="#contact" class="btn btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <!-- Картка 4 -->
+                <article class="project-card">
+                    <figure class="card-image">
+                        <img src="images/project4.jpg" alt="Розгортка картонної коробки та етикетки для серії крафтового трав'яного чаю">
+                        <span class="category-badge">Пакування</span>
+                    </figure>
+                    <div class="card-content">
+                        <h3>Пакування крафтового чаю</h3>
+                        <p>Розробка конструктиву штанцформи, розгортки картонної коробки та серії етикеток для крафтового трав'яного чаю.</p>
+                        <div class="tech-tags">
+                            <span>Illustrator</span>
+                            <span>Photoshop</span>
+                            <span>Packaging</span>
+                        </div>
+                        <a href="#contact" class="btn btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <!-- Картка 5 -->
+                <article class="project-card">
+                    <figure class="card-image">
+                        <img src="images/project5.jpg" alt="Абстрактна генеративна композиція на основі шуму Перліна та геометричних патернів">
+                        <span class="category-badge">Creative Coding</span>
+                    </figure>
+                    <div class="card-content">
+                        <h3>Генеративні обкладинки «Шум»</h3>
+                        <p>Серія обкладинок, згенерованих програмним кодом на основі шуму Перліна та параметричних геометричних патернів.</p>
+                        <div class="tech-tags">
+                            <span>p5.js</span>
+                            <span>JavaScript</span>
+                            <span>Illustrator</span>
+                        </div>
+                        <a href="#contact" class="btn btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+                    </div>
+                </article>
+
+                <!-- Картка 6 -->
+                <article class="project-card">
+                    <figure class="card-image">
+                        <img src="images/project6.jpg" alt="Цифрова книжкова ілюстрація з деталізованим освітленням та фактурою мазків">
+                        <span class="category-badge">Ілюстрація</span>
+                    </figure>
+                    <div class="card-content">
+                        <h3>Серія книжкових ілюстрацій</h3>
+                        <p>Цифрові ілюстрації для художнього видання з деталізованим освітленням, фактурою мазків та версткою розворотів.</p>
+                        <div class="tech-tags">
+                            <span>Krita</span>
+                            <span>InDesign</span>
+                            <span>Digital Art</span>
+                        </div>
+                        <a href="#contact" class="btn btn-card">Детальніше про кейс <span class="arrow">&rarr;</span></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Секція біографії автора та переліку професійних інструментів -->
+        <section id="about">
+            <h2>Про мене</h2>
+            <p>Я — студент 2 курсу спеціальності 186 «Видавництво та поліграфія» (ОПП «Дизайн») у ВСП «КФКТЕ НАУ». Займаюся графічним дизайном, додрукарською підготовкою макетів, 3D-моделюванням та фронтенд-розробкою.</p>
+            <p>У своїй роботі орієнтуюся на модульну типографіку, чисту візуальну ієрархію та коректну технічну реалізацію проєктів як для друку, так і для вебсередовища.</p>
+            <h3>Професійні навички</h3>
+            <ul>
+                <li>Adobe Illustrator — векторна графіка, логотипи, айдентика та штанцформи пакування;</li>
+                <li>Adobe InDesign — модульна верстка книг, журналів та багатосторінкових каталогів;</li>
+                <li>Adobe Photoshop — ретуш, корекція кольору та візуалізація мокапів;</li>
+                <li>Krita — цифрова ілюстрація та концепт-арт;</li>
+                <li>Blender — 3D-моделювання, текстурування та рендеринг сцен;</li>
+                <li>p5.js та HTML5 / CSS3 — генеративна графіка та семантична вебверстка.</li>
+            </ul>
+        </section>
+
+        <!-- Секція контактної інформації та доступної форми зворотного зв'язку -->
+        <section id="contact">
+            <h2>Зв'язатися зі мною</h2>
+            <address>
+                <p>Електронна пошта: <a href="mailto:v.krupa.design@college.edu">v.krupa.design@college.edu</a></p>
+                <p>Локація: Київ / Херсон, Україна</p>
+                <ul>
+                    <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a></li>
+                    <li><a href="https://www.artstation.com/" target="_blank" rel="noopener noreferrer">ArtStation</a></li>
+                    <li><a href="https://github.com/Shocker112" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                </ul>
+            </address>
+
+            <form id="feedback-form" action="#" method="post">
+                <p>
+                    <label for="user-name">Ваше ім'я:</label>
+                    <input type="text" id="user-name" name="user_name" placeholder="Введіть ваше ім'я" required>
+                </p>
+                <p>
+                    <label for="user-email">Електронна пошта:</label>
+                    <input type="email" id="user-email" name="user_email" placeholder="example@mail.com" required>
+                </p>
+                <p>
+                    <label for="user-message">Повідомлення:</label>
+                    <textarea id="user-message" name="user_message" rows="5" placeholder="Опишіть ваш проєкт або запитання" required></textarea>
+                </p>
+                <button type="submit" class="btn btn-primary">Надіслати</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Підвал сайту з копірайтом та якірним посиланням на початок сторінки -->
+    <footer>
+        <p>&copy; 2026 Владислав Крупа. Всі права захищено.</p>
+        <a href="#hero">Вгору &uarr;</a>
+    </footer>
+</body>
+</html>
